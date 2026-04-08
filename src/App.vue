@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { createT, resolveLocale } from './locales'
 
 interface ShapeData {
   name: string
@@ -11,6 +12,9 @@ const currentData = ref<ShapeData[]>([])
 const copiedIndex = ref<number | null>(null)
 const copiedAll = ref(false)
 const copyError = ref('')
+
+const locale = ref(resolveLocale(navigator.language || (navigator.languages && navigator.languages[0])))
+const t = computed(() => createT(locale.value))
 
 function escHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -38,13 +42,10 @@ function highlightCss(css: string): string {
 }
 
 async function copyToClipboard(text: string): Promise<boolean> {
-  // Try clipboard API first
   try {
     await navigator.clipboard.writeText(text)
     return true
-  } catch {
-    // Fallback: textarea + execCommand
-  }
+  } catch {}
   try {
     const ta = document.createElement('textarea')
     ta.value = text
@@ -65,7 +66,7 @@ async function doCopy(text: string, target: 'all' | number) {
   if (ok) {
     flashCopied(target)
   } else {
-    copyError.value = 'Não foi possível copiar para a área de transferência'
+    copyError.value = t.value('copyError')
   }
 }
 
@@ -109,7 +110,6 @@ onUnmounted(() => window.removeEventListener('message', onMessage))
 
 <template>
   <div class="plugin-wrap">
-    <!-- Header -->
     <div class="header">
       <div class="logo">
         <div class="logo-icon">⧉</div>
@@ -118,13 +118,11 @@ onUnmounted(() => window.removeEventListener('message', onMessage))
       <div class="badge">v1.0</div>
     </div>
 
-    <!-- Empty state -->
     <div v-if="currentData.length === 0" class="empty">
       <div class="empty-icon">⬡</div>
-      <p>Selecione um elemento no Penpot para ver o CSS completo</p>
+      <p>{{ t('empty') }}</p>
     </div>
 
-    <!-- Cards -->
     <div v-else class="cards">
       <div v-for="(item, i) in currentData" :key="i" class="card">
         <div class="card-header">
@@ -158,22 +156,26 @@ onUnmounted(() => window.removeEventListener('message', onMessage))
             >
               <polyline points="2 8 6 12 14 4" />
             </svg>
-            {{ copiedIndex === i ? 'Copiado!' : 'Copiar' }}
+            {{ copiedIndex === i ? t('copied') : t('copy') }}
           </button>
         </div>
         <div class="code-block">
           <template v-if="item.css">
             <span v-html="highlightCss(item.css)"></span>
           </template>
-          <span v-else class="comment">/* nenhuma propriedade extraída */</span>
+          <span v-else class="comment">/* {{ t('noProps') }} */</span>
         </div>
       </div>
     </div>
 
-    <!-- Footer -->
     <div v-if="currentData.length > 0" class="footer">
       <span class="footer-info">
-        {{ copyError || (currentData.length === 1 ? '1 elemento selecionado' : currentData.length + ' elementos selecionados') }}
+        {{
+          copyError ||
+          (currentData.length === 1
+            ? t('selectedOne')
+            : t('selectedMany', { count: currentData.length }))
+        }}
       </span>
       <button
         class="copy-all-btn"
@@ -201,7 +203,7 @@ onUnmounted(() => window.removeEventListener('message', onMessage))
         >
           <polyline points="2 8 6 12 14 4" />
         </svg>
-        {{ copiedAll ? 'Copiado!' : 'Copiar tudo' }}
+        {{ copiedAll ? t('copied') : t('copyAll') }}
       </button>
     </div>
   </div>
