@@ -1,42 +1,17 @@
-# css-copy-vue
+# Full CSS Copy — Penpot Plugin
 
-This template should help get you started developing with Vue 3 in Vite.
+Fixes Penpot's native CSS copy, which omits the `color` property from text elements.
 
-## Recommended IDE Setup
+## What it copies
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- `color` — text color (the main fix)
+- `font-family`, `font-size`, `font-weight`, `font-style`
+- `line-height`, `letter-spacing`, `text-align`
+- `text-decoration`, `text-transform`
+- `background-color` — for frames and rectangles
 
-## Recommended Browser Setup
+## Usage
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
+1. Open the plugin in Penpot
+2. Select any element on the canvas
+3. Click **Copy** or **Copy all** for multiple selections
