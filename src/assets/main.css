@@ -1,0 +1,33 @@
+@import "@penpot/plugin-styles/styles.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0f11;
+  --surface: #18181c;
+  --surface2: #222228;
+  --border: #2e2e38;
+  --accent: #7c6cff;
+  --accent-glow: rgba(124, 108, 255, 0.18);
+  --green: #3ddba0;
+  --text: #e8e8f0;
+  --muted: #6b6b80;
+  --tag-text: #a09bff;
+  --tag-bg: rgba(124, 108, 255, 0.12);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  overflow: hidden;
+}

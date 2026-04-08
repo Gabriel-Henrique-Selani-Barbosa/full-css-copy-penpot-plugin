@@ -1,0 +1,9 @@
+{
+  "name": "Full CSS Copy",
+  "description": "Copia CSS completo incluindo color, font e background.",
+  "code": "/plugin.js",
+  "icon": "/icon.png",
+  "permissions": [
+    "content:read"
+  ]
+}
